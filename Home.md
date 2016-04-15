@@ -18,10 +18,17 @@ Some ChIA-PET protocols now use a transposase-based method to generate sequencin
 * --maxlength 1000. tagmentation-generated libraries have variable length stretches of genomic DNA (as opposed to the ~20bp stretches generated using the original MmeI-based protocol).  Therefore 'maxlength' should be set to a value longer than the readlength sequenced.
 *  --shortreads FALSE. The longer reads resulting from the tagmentation-generated libraries require different alignment parameters.  Mango determines which parameters to use based on the 'shortreads' parameter.  Therefore 'shortreads' should be set to FALSE.
 
+# Read alignment
 
+In the second step reads are aligned to the genome (separately for each end of the PET) using bowtie. If 'shortreads' is TRUE the following bowtie settings are used:
 
+    -S -v 0 -k 1 --chunkmbs 500 --sam-nohead --mapq 40 -m 1
 
+If 'shortreads' is FALSE the following bowtie settings are used:
 
+    -S -n 2 -l 50 -k 1 --chunkmbs 500 --sam-nohead --mapq 40 -m 1 --best
+
+The value of the 'shortreads' parameter should be TRUE if the original ChIA-PET protocol was used and FALSE if tagmentation was used to generate the libraries.
 
 
 
