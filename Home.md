@@ -34,7 +34,7 @@ The value of the 'shortreads' parameter should be TRUE if the original ChIA-PET 
 
 The SAM files generated in step 2 are organized into BEDPE format and filtered to remove reads that could be due to PCR duplication.  As of version 1.1.6, this step also generates a plot of the distribution of PET distances (distance between the reads on either end of a PET).  In our experiences these plots are the single best predictors of ChIA-PET library quality.  PET distances of less than 10Kb are often the result of self-ligation.  PET distances of greater than 1000Kb are often the result of non-specific interactions (either in the nucleus or during the proximity ligation step). PET distances ranging from roughly 10Kb-1000Kb are the useful reads in identifying looping interactions.  An example of a plot generated in step 3 of Mango is shown below.  That library would be considered of average quality.  The 10-100Kb peak is a decent size.  In an exceptionally good quality data set the height of the 10-100Kb peak would exceed that of the >1000Kb peak.
 
-
+![PET distance distribution plot](https://github.com/dphansti/mango/blob/master/Mango_Example.pdf)
 
 # Peak calling
 
