@@ -20,7 +20,7 @@ Some ChIA-PET protocols now use a transposase-based method to generate sequencin
 
 # Read alignment
 
-In the second step reads are aligned to the genome (separately for each end of the PET) using bowtie. If 'shortreads' is TRUE the following bowtie settings are used:
+In the second step reads are aligned to the genome (separately for each end of the PET) using [bowtie](http://bowtie-bio.sourceforge.net/index.shtml). If 'shortreads' is TRUE the following bowtie settings are used:
 
     -S -v 0 -k 1 --chunkmbs 500 --sam-nohead --mapq 40 -m 1
 
