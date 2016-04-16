@@ -46,6 +46,8 @@ Step five, interaction calling, is the most involved step in the Mango pipeline.
 
 [[images/DP.var_RAD21_K562_std_2.0.distance.png]]
 
+The next part of step five is to group PETs into putative interaction pairs.  Only PETs that link two peaks are retained.  And the total number of PETs linking any two pairs of peaks is counted.  Next, Mango filters putative interaction pairs based on chromosome.  All chromosomes with a "_" in their name are filtered out.  Filtering according to the setting 'chrominclude' and 'chromexclude' is performed next. Mitochondrial chromosomes (i.e. chrM) should always be excluded.  For female samples 'chrY' should be excluded.  Failure to exclude these chromosomes could lead to errors.
+
 (More coming soon)
 
 
