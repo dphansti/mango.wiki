@@ -42,7 +42,19 @@ Peak calling involves three steps.  First, tagAlign files are generated from the
 
 # Interaction calling
 
-Step five, interaction calling, is the most involved step in the Mango pipeline.  The first part of step five is determining the self-ligation cutoff.  In ChIA-PET experiments many of the PETs result from 'self-ligation' of DNA or circularization of DNA fragments rather than ligation of two interacting DNA fragments.  The reads in PETs resulting from self-ligation tend to be very close to each other.  And because these PETs arise from a single piece of DNA they will always align to the same strand (++ or --) and never to opposite stands (+- or -+).
+Step five, interaction calling, is the most involved step in the Mango pipeline.  The first part of step five is determining the self-ligation cutoff.  In ChIA-PET experiments many of the PETs result from 'self-ligation' of DNA or circularization of DNA fragments rather than ligation of two interacting DNA fragments.  The reads in PETs resulting from self-ligation tend to be very close to each other.  And because these PETs arise from a single piece of DNA they will always align to the same strand (++ or --) and never to opposite stands (+- or -+).  Mango uses this information to estimate the fraction of reads at a given distance that are likely due to self-ligation and sets a PET distance cutoff based on that estimation.  By default Mango sets that cutoff at 5%.  Mango also produces a plot that shows the estimation.  An example plot is shown below.
+
+[[images/DP.var_RAD21_K562_std_2.0.distance.png]]
+
+The next part of step five is to group PETs into putative interaction pairs.  Only PETs that link two peaks are retained.  And the total number of PETs linking any two pairs of peaks is counted.  Next, Mango filters putative interaction pairs based on chromosome.  All chromosomes with a "_" in their name are filtered out.  Filtering according to the setting 'chrominclude' and 'chromexclude' is performed next. Mitochondrial chromosomes (i.e. chrM) should always be excluded.  For female samples 'chrY' should be excluded.  Failure to exclude these chromosomes could lead to errors.
+
+In the third part of step five Mango models the likelihood of observing a PET between any pair of peaks as a function of both the peaks depths (product of the read depths at each end of the peak) and the genomic distance (length (L)) between the two peaks.  To accomplish this Mango build for models: (1) The likelihood of observing a PET linking peaks of a certain distance, (2) the likelihood of observing any pair of peaks of a certain distance, (3) the likelihood of observing a PET linking peaks of a certain peak depth (product of peak depths), (4) the likelihood of observing any pair of peaks with a certain peak depth (product of peak depths).  An example of these models is shown below.
+
+[[images/DP.var_RAD21_K562_std_2.0.models.png]]
+
+Using these individual models, Mango then build the final model of expected PETs based on the product of peak depths and the length between two peaks.  A depiction of the resulting probabilities is shown below.
+
+[[images/Mango_Modeling.png]]
 
 (More coming soon)
 
