@@ -8,4 +8,4 @@ Mango processes ChIA-PET sequencing data (in fastq format) and determines statis
 * Peak calling: calls DNA binding peaks using MACS2.
 * Interaction calling: expceted interaction frequecnies are modeled based-on both peak depths and distances between peaks and statistically significant deviations are reported as interactions.
 
-For a detailed description of this steps can be found [here](https://github.com/dphansti/mango/wiki/Detailed-description-of-Mango-pipeline).
+A detailed description of this steps can be found [here](https://github.com/dphansti/mango/wiki/Detailed-description-of-Mango-pipeline).
