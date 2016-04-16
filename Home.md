@@ -42,7 +42,9 @@ Peak calling involves three steps.  First, tagAlign files are generated from the
 
 # Interaction calling
 
-Step five, interaction calling, is the most involved step in the Mango pipeline.  The first part of step five is determining the self-ligation cutoff.  In ChIA-PET experiments many of the PETs result from 'self-ligation' of DNA or circularization of DNA fragments rather than ligation of two interacting DNA fragments.  The reads in PETs resulting from self-ligation tend to be very close to each other.  And because these PETs arise from a single piece of DNA they will always align to the same strand (++ or --) and never to opposite stands (+- or -+).
+Step five, interaction calling, is the most involved step in the Mango pipeline.  The first part of step five is determining the self-ligation cutoff.  In ChIA-PET experiments many of the PETs result from 'self-ligation' of DNA or circularization of DNA fragments rather than ligation of two interacting DNA fragments.  The reads in PETs resulting from self-ligation tend to be very close to each other.  And because these PETs arise from a single piece of DNA they will always align to the same strand (++ or --) and never to opposite stands (+- or -+).  Mango uses this information to estimate the fraction of reads at a given distance that are likely due to self-ligation and sets a PET distance cutoff based on that estimation.  By default Mango sets that cutoff at 5%.  Mango also produces a plot that shows the estimation.  An example plot is shown below.
+
+[[images/DP.var_RAD21_K562_std_2.0.distance.png]]
 
 (More coming soon)
 
