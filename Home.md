@@ -38,7 +38,7 @@ The SAM files generated in step 2 are organized into BEDPE format and filtered t
 
 # Peak calling
 
-Full description coming soon.
+Peak calling involves three steps.  First, tagAlign files are generated from the .rmdup.bedpe file.  Second peaks are called using MACS2.  Finally, peaks are extended by a user-defined distance (default = 500 bp) in both directions.  Overlapping peaks are merged into one peak.  Alternatively, users can supply their own peak file.
 
 # Interaction calling
 
