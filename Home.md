@@ -56,6 +56,5 @@ Using these individual models, Mango then build the final model of expected PETs
 
 [[images/Mango_Modeling.png]]
 
-(More coming soon)
-
+Mango, uses these probabilities to estimate a p-value for each putative interaction.  The p-values are adjusted to account for mulitple hypothesis testing using a user defined method (Benjamini-Hochberg (BH) by default).  Finally, interactions are filtered according to user define FDR and minimum PET settings.
 
