@@ -52,6 +52,10 @@ In the third part of step five Mango models the likelihood of observing a PET be
 
 [[images/DP.var_RAD21_K562_std_2.0.models.png]]
 
+Using these individual models, Mango then build the final model of expected PETs based on the product of peak depths and the length between two peaks.  A depiction of the resulting probabilities is shown below.
+
+[[images/Mango_Modeling.png]]
+
 (More coming soon)
 
 
