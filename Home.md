@@ -48,7 +48,9 @@ Step five, interaction calling, is the most involved step in the Mango pipeline.
 
 The next part of step five is to group PETs into putative interaction pairs.  Only PETs that link two peaks are retained.  And the total number of PETs linking any two pairs of peaks is counted.  Next, Mango filters putative interaction pairs based on chromosome.  All chromosomes with a "_" in their name are filtered out.  Filtering according to the setting 'chrominclude' and 'chromexclude' is performed next. Mitochondrial chromosomes (i.e. chrM) should always be excluded.  For female samples 'chrY' should be excluded.  Failure to exclude these chromosomes could lead to errors.
 
-In the third part of step five Mango models the likelihood of observing a PET between any pair of peaks as a function of both the peaks depths (product of the read depths at each end of the peak) and the genomic distance (length (L)) between the two peaks.  To accomplish this Mango build for models: (1) The likelihood of observing a PET linking peaks of a certain distance, (2) the likelihood of observing any pair of peaks of a certain distance, (3) the likelihood of observing a PET linking peaks of a certain peak depth (product of peak depths), (4) the likelihood of observing any pair of peaks with a certain peak depth (product of peak depths).
+In the third part of step five Mango models the likelihood of observing a PET between any pair of peaks as a function of both the peaks depths (product of the read depths at each end of the peak) and the genomic distance (length (L)) between the two peaks.  To accomplish this Mango build for models: (1) The likelihood of observing a PET linking peaks of a certain distance, (2) the likelihood of observing any pair of peaks of a certain distance, (3) the likelihood of observing a PET linking peaks of a certain peak depth (product of peak depths), (4) the likelihood of observing any pair of peaks with a certain peak depth (product of peak depths).  An example of these models is shown below.
+
+[[images/DP.var_RAD21_K562_std_2.0.models.png]]
 
 (More coming soon)
 
